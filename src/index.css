@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+:root {
+  --cinsa-bg-main: #F2EFE7;
+  --cinsa-bg-secondary: #E8E4D9;
+  --cinsa-green-primary: #203C33;
+  --cinsa-green-secondary: #53685A;
+  --cinsa-text-main: #292D28;
+  --cinsa-gold: #CDA45D;
+  --cinsa-white: #FFFFFF;
+  --cinsa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --color-cinsa-bg: var(--cinsa-bg-main);
+  --color-cinsa-bg-alt: var(--cinsa-bg-secondary);
+  --color-cinsa-green: var(--cinsa-green-primary);
+  --color-cinsa-sage: var(--cinsa-green-secondary);
+  --color-cinsa-ink: var(--cinsa-text-main);
+  --color-cinsa-gold: var(--cinsa-gold);
+}
+
+@layer base {
+  body {
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    background-color: var(--cinsa-bg-main);
+    color: var(--cinsa-text-main);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+}
+
+/* Native <dialog> scroll containment (modern-web-guidance: dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(32, 60, 51, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+/* =========================================================
+   CINSA Entrance & Micro-interaction Keyframe Animations
+   ========================================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes wordPop {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes photoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(80px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s var(--cinsa-ease) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s var(--cinsa-ease) both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.9s var(--cinsa-ease) both;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s var(--cinsa-ease) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s var(--cinsa-ease) both;
+}
+
+.animate-text-reveal {
+  animation: textReveal 1s var(--cinsa-ease) both;
+}
+
+.animate-word-pop {
+  animation: wordPop 0.9s var(--cinsa-ease) both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.7s var(--cinsa-ease) both;
+}
+
+.animate-photo-reveal {
+  animation: photoReveal 1.1s var(--cinsa-ease) both;
+}
+
+/* Elegant navigation underline hover */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--cinsa-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--cinsa-ease);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-slide-in-left,
+  .animate-slide-in-right,
+  .animate-text-reveal,
+  .animate-word-pop,
+  .animate-scale-in,
+  .animate-photo-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .nav-link-underline::after {
+    transition: none;
+  }
+}
